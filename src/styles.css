@@ -1,0 +1,156 @@
+@import "tailwindcss" source("../");
+
+:root {
+  --bg-void: #070a0e;
+  --bg-stone: #0e1118;
+  --bg-surface: #151c28;
+  --bg-elevated: #1d2538;
+  --border-dim: #1f2738;
+  --border-bright: #2e3a52;
+  --accent-green: #4ade80;
+  --accent-green-dim: rgba(74, 222, 128, 0.12);
+  --accent-gold: #f59e0b;
+  --accent-sky: #38bdf8;
+  --accent-red: #f87171;
+  --accent-purple: #c084fc;
+  --text-primary: #e4eaf8;
+  --text-secondary: #8b96b4;
+  --text-muted: #4a5470;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-pixel { font-family: 'Press Start 2P', 'Courier New', monospace; }
+
+/* Ambient hero background */
+.hero-bg {
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -5%, rgba(74, 222, 128, 0.07) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 30% at 85% 90%, rgba(245, 158, 11, 0.04) 0%, transparent 50%),
+    var(--bg-void);
+}
+
+/* Floating pixel particles */
+@keyframes float-up {
+  0%   { transform: translateY(0px) rotate(0deg); opacity: 0; }
+  8%   { opacity: 1; }
+  92%  { opacity: 0.5; }
+  100% { transform: translateY(-110vh) rotate(180deg); opacity: 0; }
+}
+
+.particle {
+  position: absolute;
+  border-radius: 1px;
+  animation: float-up linear infinite;
+  pointer-events: none;
+}
+
+/* Glassmorphism navbar */
+.navbar-glass {
+  background: rgba(7, 10, 14, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-dim);
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-block;
+  background: var(--accent-green);
+  color: #030d05;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  padding: 14px 26px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(74, 222, 128, 0.28);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.btn-secondary {
+  display: inline-block;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  padding: 12px 24px;
+  border: 2px solid var(--border-bright);
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.15s, color 0.15s;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+}
+.btn-secondary:hover {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+}
+
+/* Form inputs */
+.mc-input {
+  display: block;
+  width: 100%;
+  background: var(--bg-stone);
+  border: 1px solid var(--border-dim);
+  color: var(--text-primary);
+  padding: 13px 16px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+.mc-input:focus {
+  border-color: var(--accent-green);
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.08);
+}
+.mc-input::placeholder { color: var(--text-muted); }
+
+/* Rank card shimmer on hover */
+.rank-card {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+}
+.rank-card:hover { transform: translateY(-5px); }
+
+/* Section entry animation */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up {
+  animation: fade-in-up 0.55s ease forwards;
+}
+
+/* Pixel separator */
+.pixel-divider {
+  width: 100%;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--border-bright) 0px,
+    var(--border-bright) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-void); }
+::-webkit-scrollbar-thumb { background: var(--border-bright); }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-green); opacity: 0.6; }
